@@ -1,0 +1,49 @@
+# Install first (run once in terminal)
+# pip install textblob
+
+from textblob import TextBlob
+
+# Sample dataset (tweets/reviews)
+reviews = [
+    "I love this product, it is amazing!",
+    "This is the worst service ever.",
+    "The product is okay, not great.",
+    "Absolutely fantastic experience!",
+    "I am very disappointed with the quality."
+]
+
+# Function to analyze sentiment
+def get_sentiment(text):
+    analysis = TextBlob(text)
+    polarity = analysis.sentiment.polarity
+
+    if polarity > 0:
+        return "Positive"
+    elif polarity < 0:
+        return "Negative"
+    else:
+        return "Neutral"
+
+
+# Analyze all reviews
+for review in reviews:
+    sentiment = get_sentiment(review)
+    print(f"Review: {review}")
+    print(f"Sentiment: {sentiment}")
+    print("-" * 50)
+OUTPUT:
+Review: I love this product, it is amazing!
+Sentiment: Positive
+--------------------------------------------------
+Review: This is the worst service ever.
+Sentiment: Negative
+--------------------------------------------------
+Review: The product is okay, not great.
+Sentiment: Neutral
+--------------------------------------------------
+Review: Absolutely fantastic experience!
+Sentiment: Positive
+--------------------------------------------------
+Review: I am very disappointed with the quality.
+Sentiment: Negative
+--------------------------------------------------
